@@ -6,7 +6,6 @@ Write it yourself. Ask Claude for hints, not answers.
 各問の中身を自分で書いて、`pytest exercises/week03` が全部通るようにする。
 """
 
-
 # ---------------------------------------------------------------- dict
 def count_by_status(records):
     """Q1. 機器の状態の記録リストから、状態ごとの台数を数えた辞書を返す。
@@ -18,7 +17,14 @@ def count_by_status(records):
     返り値の例: {"run": 2, "stop": 1}
     空のリストなら {}。
     """
-    raise NotImplementedError
+    status_count = {}
+    for record in records:
+        status = record["status"]
+        if status in status_count:
+            status_count[status] += 1
+        else:
+            status_count[status] = 1
+    return status_count
 
 
 def energy_by_unit(records):
@@ -30,7 +36,15 @@ def energy_by_unit(records):
          {"unit": "CGS1", "kwh": 30}]
     返り値の例: {"CGS1": 130, "CGS2": 50}
     """
-    raise NotImplementedError
+    energy_sum = {}
+    for record in records:
+        unit = record["unit"]
+        kwh = record["kwh"]
+        if unit in energy_sum:
+            energy_sum[unit] += kwh
+        else:
+            energy_sum[unit] = kwh
+    return energy_sum
 
 
 # ---------------------------------------------------------------- class
@@ -53,16 +67,21 @@ class Battery:
     """
 
     def __init__(self, capacity_kwh, soc_kwh=0):
-        raise NotImplementedError
+        self.capacity_kwh = capacity_kwh
+        self.soc_kwh = soc_kwh
 
     def charge(self, energy_kwh):
-        raise NotImplementedError
+        chargeable = min(energy_kwh, self.capacity_kwh - self.soc_kwh)
+        self.soc_kwh += chargeable
+        return chargeable
 
     def discharge(self, energy_kwh):
-        raise NotImplementedError
+        dischargeable = min(energy_kwh, self.soc_kwh)
+        self.soc_kwh -= dischargeable
+        return dischargeable
 
     def soc_ratio(self):
-        raise NotImplementedError
+        return self.soc_kwh / self.capacity_kwh if self.capacity_kwh > 0 else 0
 
 
 class Generator:
@@ -80,10 +99,13 @@ class Generator:
     """
 
     def __init__(self, rated_kw, efficiency):
-        raise NotImplementedError
+        self.rated_kw = rated_kw
+        self.efficiency = efficiency
 
     def fuel_input_kw(self, output_kw):
-        raise NotImplementedError
+        if output_kw < 0 or output_kw > self.rated_kw:
+            raise ValueError
+        return output_kw / self.efficiency
 
 
 # ---------------------------------------------------------------- file I/O
@@ -97,7 +119,16 @@ def read_demand_csv(path):
     返り値の例: [320.5, 310.0]
     ヒント: 標準ライブラリの csv モジュール（csv.DictReader）を調べてみる。
     """
-    raise NotImplementedError
+    import csv
+
+    demand_list = []
+    with open(path, newline='') as csvfile:
+        reader = csv.DictReader(csvfile)
+        for row in reader:
+            demand_list.append(float(row['demand_kw']))
+    return demand_list
+
+   
 
 
 # ---------------------------------------------------------------- combined
@@ -114,4 +145,12 @@ def simulate_peak_cut(hourly_demand_kw, threshold_kw, battery):
         -> [400, 500, 480, 570, 550]
         （1時目に 20 放電して残り 30、3時目は 100 必要だが 30 しか出せない、4時目は空）
     """
-    raise NotImplementedError
+    buy_electricity =[]
+    for demand in hourly_demand_kw:
+        if demand > threshold_kw:
+            excess = demand - threshold_kw
+            discharged = battery.discharge(excess)
+            buy_electricity.append(demand - discharged)
+        else:
+            buy_electricity.append(demand)
+    return buy_electricity
