@@ -1,5 +1,6 @@
 pytest
+numpy       # week 5
+pandas      # week 5
+matplotlib  # week 5
 # added later in Phase 1:
-# pandas      (week 5)
-# matplotlib  (week 5)
 # pulp        (week 9)
