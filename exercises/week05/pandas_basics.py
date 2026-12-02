@@ -56,12 +56,13 @@ def save_power_plot(df, out_path):
     テストはファイルができたかだけを見る。グラフの中身は自分で開いて確かめること。
     使うもの: matplotlib.pyplot（plt.plot, plt.legend, plt.xlabel, plt.savefig）
     """
-    
     for unit, group in df.groupby('unit'):
-        plt.plot(group['timestamp'], group['power_kw'], label=unit)
+        plt.step(x=group['timestamp'], y=group['power_kw'], where='post', label=unit)
     plt.legend()
+    plt.xticks(rotation=45)
     plt.xlabel('Timestamp')
     plt.ylabel('Power (kW)')
     plt.title('Power Output by Unit')
+    plt.tight_layout()
     plt.savefig(out_path)
     plt.close()
