@@ -3,4 +3,6 @@ numpy       # week 5
 pandas      # week 5
 matplotlib  # week 5
 # added later in Phase 1:
-# pulp        (week 9)
+# gymnasium, stable-baselines3   (week 9)
+# opencv-python                  (week 11)
+# pulp                           (Phase 3)
