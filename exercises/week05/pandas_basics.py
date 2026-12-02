@@ -11,6 +11,7 @@ Write it yourself. Ask Claude for hints, not answers.
 """
 
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 def load_operation_csv(path):
@@ -20,7 +21,8 @@ def load_operation_csv(path):
     - timestamp 列は文字列ではなく「日時」の型にしておく
     使うもの: pd.read_csv の parse_dates 引数、または pd.to_datetime
     """
-    raise NotImplementedError
+    df = pd.read_csv(path, parse_dates=['timestamp'])
+    return df
 
 
 def energy_by_unit(df):
@@ -31,7 +33,8 @@ def energy_by_unit(df):
     week03 の Q2 を辞書と for で書いたのと同じことを、pandas で1〜2行で書く。
     使うもの: groupby
     """
-    raise NotImplementedError
+    energy_series = df.groupby('unit')['power_kw'].sum()
+    return energy_series
 
 
 def daily_energy(df):
@@ -40,7 +43,8 @@ def daily_energy(df):
     - index は日付（datetime.date 型。例: date(2026, 12, 1)）
     使うもの: timestamp 列の .dt.date、groupby
     """
-    raise NotImplementedError
+    daily_energy_series = df.groupby(df['timestamp'].dt.date)['power_kw'].sum()
+    return daily_energy_series
 
 
 def save_power_plot(df, out_path):
@@ -52,4 +56,12 @@ def save_power_plot(df, out_path):
     テストはファイルができたかだけを見る。グラフの中身は自分で開いて確かめること。
     使うもの: matplotlib.pyplot（plt.plot, plt.legend, plt.xlabel, plt.savefig）
     """
-    raise NotImplementedError
+    
+    for unit, group in df.groupby('unit'):
+        plt.plot(group['timestamp'], group['power_kw'], label=unit)
+    plt.legend()
+    plt.xlabel('Timestamp')
+    plt.ylabel('Power (kW)')
+    plt.title('Power Output by Unit')
+    plt.savefig(out_path)
+    plt.close()
