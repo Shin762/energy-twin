@@ -37,8 +37,31 @@ def parse_map(text):
 
     ヒントの方向: 文字列を行に分けるメソッドと、前後の空白を取るメソッドがある。
     """
-    raise NotImplementedError
+    lines = text.strip().splitlines()
+    lines = [line.strip() for line in lines]
+    for line in lines:
+        if len(line) != len(lines[0]):
+            raise ValueError("All rows must have the same length.")
 
+    grid = []
+    start = None
+    goal = None
+    for i in range(len(lines)):
+        row = []
+        for j in range(len(lines[i])):
+            if lines[i][j] == "S":
+                start = (i, j)
+            elif lines[i][j] == "G":
+                goal = (i, j)
+            if lines[i][j] == "#":
+                row.append(1)
+            else:
+                row.append(0)
+        grid.append(row)
+
+    if start is None or goal is None:
+        raise ValueError("Start or goal position not found in the map.")
+    return np.array(grid), start, goal
 
 # ---------------------------------------------------------------- world
 class World:
