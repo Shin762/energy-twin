@@ -218,7 +218,17 @@ def move(pos, action):
 
     まず `row, col = pos` で分けてから、新しいタプルを作って return する。
     """
-    raise NotImplementedError
+    row, col = pos
+    if action == "up":
+        return (row - 1, col)
+    elif action == "down":
+        return (row + 1, col)
+    elif action == "left":
+        return (row, col - 1)
+    elif action == "right":
+        return (row, col + 1)
+    else:
+        raise ValueError(f"Unknown action: {action}")
 
 
 # ---------------------------------------------------------------- robot
@@ -247,10 +257,13 @@ class Robot:
               start が通れない場所（壁・地図の外）なら ValueError を出す。
               通れるかどうかは、world が知っている（world の is_free が使える）。
         """
-        self.world = ____
-        self.pos = ____
-        self.steps = ____
-        self.path = ____
+        self.world = world
+        self.pos = start
+        self.steps = 0
+        self.path = [start]
+
+        if not self.world.is_free(start):
+            raise ValueError("Start position is out of bounds or on a wall.")
 
     def reached_goal(self):
         """Q4-c. 今の位置がゴールなら True を返す。
