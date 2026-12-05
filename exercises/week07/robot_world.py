@@ -108,10 +108,13 @@ class World:
 
         Q2-f は、この下に足していく（今は Q2-a だけでよい）。
         """
-        self.grid = ____
-        self.goal = ____
-        self.height = ____
-        self.width = ____
+        self.grid = grid
+        self.goal = goal
+        self.height = len(grid)
+        self.width = len(grid[0])
+
+        if not self.is_free(goal):
+            raise ValueError("Goal position is out of bounds or on a wall.")
 
     def in_bounds(self, pos):
         """Q2-b（穴埋め）. pos が地図の内側なら True、外なら False を返す。
@@ -133,7 +136,7 @@ class World:
         属性は、メソッドの中では self.height のように self. を付けて使う。
         """
         row, col = pos
-        return ____
+        return 0 <= row < self.height and 0 <= col < self.width
 
     def is_wall(self, pos):
         """Q2-c. pos が壁なら True を返す（地図の外のときは考えなくてよい）。
@@ -146,7 +149,8 @@ class World:
         NumPy の2次元配列は、[行, 列] で1マスを取り出せる。
         置き換えるもの: seats → grid、seat → pos。
         """
-        raise NotImplementedError
+        row, col = pos
+        return self.grid[row, col] == 1
 
     def is_free(self, pos):
         """Q2-d. pos が「地図の内側」かつ「壁ではない」なら True を返す。
@@ -162,7 +166,7 @@ class World:
         grid の外を見に行ってエラーになったり、反対側の端を見たりする。
         `and` は左が False なら右を調べない。だから in_bounds を左に書く。
         """
-        raise NotImplementedError
+        return self.in_bounds(pos) and not self.is_wall(pos)
 
     def is_goal(self, pos):
         """Q2-e. pos がゴールなら True を返す。
@@ -170,7 +174,7 @@ class World:
         タプルどうしは == で比べられる。例: (2, 3) == (2, 3) は True。
         ゴールの位置は、Q2-a で属性として覚えてある。
         """
-        raise NotImplementedError
+        return pos == self.goal
 
     # Q2-f. __init__ の最後に、ゴールのチェックを足す（新しいメソッドは作らない）。
     #
