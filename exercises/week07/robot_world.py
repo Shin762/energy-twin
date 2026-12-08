@@ -280,7 +280,7 @@ class Robot:
                 def is_enrolled(self):
                     return self.school.has_student(self.name)
         """
-        raise NotImplementedError
+        return self.world.is_goal(self.pos)
 
     def step(self, action):
         """Q4-d（穴埋め）. action の方向に1歩動こうとする。
@@ -295,13 +295,13 @@ class Robot:
         注意: 4 で足すのは「動いたあとの今の位置」。動けなかったときは、
         同じ位置がもう一度 path に入る（上の使い方の例の path を見る）。
         """
-        next_pos = ____
-        moved = self.world.is_free(____)
+        next_pos = move(self.pos, action)
+        moved = self.world.is_free(next_pos)
         if moved:
-            self.pos = ____
-        self.steps = ____  # 今の steps より 1 大きい数
-        self.path.____(self.pos)
-        return ____
+            self.pos = next_pos
+        self.steps = self.steps + 1  # 今の steps より 1 大きい数
+        self.path.append(self.pos)
+        return moved
 
 
 # ---------------------------------------------------------------- policy
