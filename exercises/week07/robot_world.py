@@ -331,11 +331,11 @@ def run_policy(robot, policy, max_steps=100):
       1歩も動かずに True を返せる
     - 9–10週目では、この policy のところに「学習した AI」を入れる
     """
-    while robot.steps < ____:
+    while robot.steps < max_steps:
         if robot.reached_goal():
-            return ____
-        action = policy(____, ____)
-        robot.step(____)
+            return True
+        action = policy(robot.world, robot.pos)
+        robot.step(action)
     return robot.reached_goal()
 
 
