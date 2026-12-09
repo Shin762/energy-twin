@@ -398,7 +398,10 @@ def world_to_image(world, pos):
     考えてほしいこと: 2 と 3 の順番を逆にすると、ロボットがゴールの上にいるとき
     何が表示される？
     """
-    raise NotImplementedError
+    picture = world.grid.copy()
+    picture[world.goal] = 2
+    picture[pos] = 3
+    return picture
 
 
 def save_animation(world, path, out_path):
