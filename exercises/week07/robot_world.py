@@ -362,7 +362,17 @@ def toward_goal_policy(world, pos):
     ゴールの位置は world.goal。pos と同じように (行, 列) に分けてから比べる。
     「行が下へ行くほど増える」ので、ゴールの行の方が大きいときは "down"。
     """
-    raise NotImplementedError
+    row, col = pos
+    goal_row, goal_col = world.goal
+
+    if row < goal_row:
+        return "down"
+    elif row > goal_row:
+        return "up"
+    elif col < goal_col:
+        return "right"
+    else:
+        return "left"
 
 
 # ---------------------------------------------------------------- picture
