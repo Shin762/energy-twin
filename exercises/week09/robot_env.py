@@ -55,7 +55,7 @@ def pos_to_state(pos, width):
     置き換えるもの: 20 → width（1行のマスの数）。
     """
     row, col = pos
-    return ____
+    return row * width + col
 
 
 def state_to_pos(state, width):
@@ -71,7 +71,9 @@ def state_to_pos(state, width):
     // は「割り算の商（あまりを捨てた答え）」、% は「割り算のあまり」。
     置き換えるもの: 60 → width。
     """
-    raise NotImplementedError
+    row = state // width
+    col = state % width
+    return (row, col)
 
 
 # ---------------------------------------------------------------- environment
