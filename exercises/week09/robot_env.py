@@ -118,8 +118,8 @@ class RobotEnv(gym.Env):
         1行目の super().reset(seed=seed) は Gymnasium の決まりごと（乱数の準備）。消さない。
         """
         super().reset(seed=seed)
-        self.robot = Robot(____, ____)
-        state = pos_to_state(____, ____)
+        self.robot = Robot(self.world, self.start)
+        state = pos_to_state(self.robot.pos, self.world.width)
         return state, {}
 
     def reward_for(self, moved):
