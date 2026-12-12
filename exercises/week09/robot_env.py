@@ -141,7 +141,12 @@ class RobotEnv(gym.Env):
 
         ゴールかどうかは、自分の robot に聞く（week07 の Q4-c で作ったメソッド）。
         """
-        raise NotImplementedError
+        if self.robot.reached_goal():
+            return GOAL_REWARD
+        elif not moved:
+            return BUMP_PENALTY
+        else:
+            return STEP_PENALTY
 
     def step(self, action):
         """Q3-b（穴埋め）. action（0〜3 の番号）の方向に1歩動き、5つの値を返す。
@@ -154,11 +159,11 @@ class RobotEnv(gym.Env):
             4. truncated（時間切れ?）: 歩数が max_steps に達したか
             5. 今の位置を番号（状態）にする
         """
-        moved = self.robot.step(ACTIONS[____])
-        reward = self.reward_for(____)
-        terminated = self.robot.____()
-        truncated = self.robot.steps >= ____
-        state = pos_to_state(____, ____)
+        moved = self.robot.step(ACTIONS[action])
+        reward = self.reward_for(moved)
+        terminated = self.robot.reached_goal()
+        truncated = self.robot.steps >= self.max_steps
+        state = pos_to_state(self.robot.pos, self.world.width)
         return state, reward, terminated, truncated, {}
 
 
