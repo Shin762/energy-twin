@@ -181,7 +181,7 @@ def random_policy(world, pos):
 
     random.choice は、タプルやリストから1つをでたらめに選ぶ関数。
     """
-    raise NotImplementedError
+    return random.choice(ACTIONS)
 
 
 def evaluate(policy, map_text, episodes=20, max_steps=50):
@@ -206,10 +206,10 @@ def evaluate(policy, map_text, episodes=20, max_steps=50):
     successes = 0
     total_steps = 0
     for _ in range(episodes):
-        robot = Robot(____, ____)
-        if run_policy(robot, ____, max_steps=____):
-            successes = ____
-        total_steps = ____
+        robot = Robot(world, start)
+        if run_policy(robot, policy, max_steps=max_steps):
+            successes = successes + 1
+        total_steps = total_steps + robot.steps
     return successes / episodes, total_steps / episodes
 
 
