@@ -234,9 +234,9 @@ def train_agent(map_text, timesteps=10000, seed=0):
 
     練習には 20〜60 秒くらいかかる。
     """
-    env = RobotEnv(____)
-    model = PPO("MlpPolicy", ____, seed=____, verbose=0)
-    model.learn(total_timesteps=____)
+    env = RobotEnv(map_text)
+    model = PPO("MlpPolicy", env, seed=seed, verbose=0)
+    model.learn(total_timesteps=timesteps)
     return model
 
 
