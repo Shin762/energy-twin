@@ -14,4 +14,6 @@ Thumbs.db
 # outputs
 out/
 *.png
+# dummy input image for week 11 (drawn by make_sample_town.py, not a real photo)
+!exercises/week11/data/sample_town.png
 STATUS.md
