@@ -5,5 +5,5 @@ matplotlib  # week 5
 # added later in Phase 1:
 gymnasium          # week 9
 stable-baselines3  # week 9 (installs PyTorch)
-# opencv-python                  (week 11)
+opencv-python      # week 11
 # pulp                           (Phase 3)
