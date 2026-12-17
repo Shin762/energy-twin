@@ -48,10 +48,10 @@ def load_rgb(path):
             raise KeyError(f"no price for {name}")
         return round(price * 1.1)
     """
-    img = cv2.imread(____)
-    if img is ____:
+    img = cv2.imread(str(path))
+    if img is None:
         raise FileNotFoundError(f"cannot read image: {path}")
-    return cv2.cvtColor(____, cv2.COLOR_BGR2RGB)
+    return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
 
 # ---------------------------------------------------------------- Q2 colour masks
