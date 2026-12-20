@@ -77,9 +77,9 @@ def green_mask(img, margin=30):
     & は「配列の、ピクセルごとの and」。ふつうの and は配列には使えない。
     """
     r = img[:, :, 0].astype(int)
-    g = img[:, :, ____].astype(int)
-    b = img[:, :, ____].astype(int)
-    return (g > ____ + margin) & (g > ____ + margin)
+    g = img[:, :, 1].astype(int)
+    b = img[:, :, 2].astype(int)
+    return (g > r + margin) & (g > b + margin)
 
 
 def blue_mask(img, margin=30):
@@ -88,7 +88,10 @@ def blue_mask(img, margin=30):
     「青っぽい」= 青が、赤より margin 以上大きく、緑より margin 以上大きい。
     Q2-a とまったく同じ形。主役を緑から青に入れ替えるだけ。
     """
-    raise NotImplementedError
+    r = img[:, :, 0].astype(int)
+    g = img[:, :, 1].astype(int)
+    b = img[:, :, 2].astype(int)
+    return (b > r + margin) & (b > g + margin)
 
 
 def blocked_mask(img, margin=30):
@@ -99,7 +102,7 @@ def blocked_mask(img, margin=30):
 
     | は「配列の、ピクセルごとの or」。Q2-a・Q2-b の関数を呼んで、| でつなぐ。margin も渡す。
     """
-    raise NotImplementedError
+    return green_mask(img, margin) | blue_mask(img, margin)
 
 
 # ---------------------------------------------------------------- Q3 grid
@@ -125,10 +128,10 @@ def mask_to_grid(mask, cell, threshold=0.5):
     rows = mask.shape[0] // cell
     cols = mask.shape[1] // cell
     grid = np.zeros((rows, cols), dtype=int)
-    for i in range(____):
-        for j in range(____):
-            block = mask[i * cell:(i + 1) * cell, ____:____]
-            if block.mean() >= ____:
+    for i in range(rows):
+        for j in range(cols):
+            block = mask[i * cell:(i + 1) * cell, j * cell:(j + 1) * cell]
+            if block.mean() >= threshold:
                 grid[i, j] = 1
     return grid
 

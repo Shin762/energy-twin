@@ -115,10 +115,10 @@ def test_q3_mask_to_grid():
     # 実行
     grid = mask_to_grid(mask, cell=2)
     # 確認: 手で計算した答えを書く
-    assert grid.shape == ____
-    assert grid[0, 0] == ____   # 4 つ中 4 つが True → 割合は？
-    assert grid[1, 2] == ____   # 4 つ中 1 つが True → 割合は？
-    assert grid.sum() == ____   # 壁（1）は全部でいくつ？
+    assert grid.shape == (2, 3)
+    assert grid[0, 0] == 1   # 4 つ中 4 つが True → 割合は？
+    assert grid[1, 2] == 0   # 4 つ中 1 つ → 0.25 は 0.5 未満なので通れる
+    assert grid.sum() == 1   # 壁（1）は全部でいくつ？
 
 
 # ---------------------------------------------------------------- Q4（自分で書く）
