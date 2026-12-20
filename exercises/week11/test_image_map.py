@@ -124,17 +124,24 @@ def test_q3_mask_to_grid():
 # ---------------------------------------------------------------- Q4（自分で書く）
 def test_q4_grid_to_map_text():
     # 1. 準備: 2×3 くらいの小さなマス目を np.array で作る
+    grid = np.array([[0, 1, 0], [1, 0, 1]], dtype=int)
     # 2. 実行: grid_to_map_text を呼ぶ（start と goal も決める）
+    start = (0, 0)
+    goal = (1, 1)
+    map_text = grid_to_map_text(grid, start, goal)
     # 3. 確認: 返ってきた文字列が、手で書いた答えと同じか assert で確かめる
-    pytest.fail("Q4 のテストを書いて、この行を消す")
+    assert map_text == "S#.\n#G#"
 
 
 def test_q4_grid_to_map_text_errors():
     # start が壁の上のとき、ValueError になることを確かめる
     # goal が壁の上のときも確かめる
     # 書き方は、上の test_q1_load_rgb_missing_file の pytest.raises を見る
-    pytest.fail("Q4 のエラーのテストを書いて、この行を消す")
-
+    grid = np.array([[1, 0, 0],[0, 0, 0]], dtype = int)          # 壁（1）が入った小さなマス目
+    with pytest.raises(ValueError):
+        grid_to_map_text(grid, (0, 0), (1, 1))   # start を壁の上にする
+    with pytest.raises(ValueError):
+        grid_to_map_text(grid, (1, 1), (0, 0))   # goal を壁の上にする
 
 # ---------------------------------------------------------------- Q5-b（自分で書く）
 def test_q5b_photo_to_map_text():

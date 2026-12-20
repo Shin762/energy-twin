@@ -165,7 +165,24 @@ def grid_to_map_text(grid, start, goal):
 
     "\n".join(lines) は、リストの文字列を、改行をはさんで1つにつなぐ書き方。
     """
-    raise NotImplementedError
+    if grid[start] == 1:
+        raise ValueError("start position is blocked")
+    if grid[goal] == 1:
+        raise ValueError("goal position is blocked")
+    lines = []
+    for i in range(grid.shape[0]):
+        line = ""
+        for j in range(grid.shape[1]):
+            if (i, j) == start:
+                line = line + "S"
+            elif (i, j) == goal:
+                line = line + "G"
+            elif grid[i, j] == 1:
+                line = line + "#"
+            else:
+                line = line + "."
+        lines.append(line)
+    return "\n".join(lines)
 
 
 # ---------------------------------------------------------------- Q5 pipeline
