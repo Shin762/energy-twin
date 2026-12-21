@@ -214,7 +214,7 @@ def evaluate(policy, map_text, episodes=20, max_steps=50):
 
 
 # ---------------------------------------------------------------- AI
-def train_agent(map_text, timesteps=10000, seed=0):
+def train_agent(map_text, timesteps=10000, seed=0, max_steps=50):
     """Q6（穴埋め）. 地図の練習場で、AI（PPO）に timesteps 歩ぶん練習させて返す。
 
     手順:
@@ -234,7 +234,7 @@ def train_agent(map_text, timesteps=10000, seed=0):
 
     練習には 20〜60 秒くらいかかる。
     """
-    env = RobotEnv(map_text)
+    env = RobotEnv(map_text, max_steps=max_steps)
     model = PPO("MlpPolicy", env, seed=seed, verbose=0)
     model.learn(total_timesteps=timesteps)
     return model
