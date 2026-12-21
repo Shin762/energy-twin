@@ -199,7 +199,10 @@ def photo_to_map_text(path, cell, start, goal, margin=30, threshold=0.5):
     前の関数の返したものを、次の関数に渡していく。
     margin は Q2-c に、threshold は Q3 に渡す。
     """
-    raise NotImplementedError
+    img = load_rgb(path)
+    mask = blocked_mask(img, margin)
+    grid = mask_to_grid(mask, cell, threshold)
+    return grid_to_map_text(grid, start, goal)
 
 
 if __name__ == "__main__":

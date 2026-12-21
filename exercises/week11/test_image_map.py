@@ -152,4 +152,9 @@ def test_q5b_photo_to_map_text():
     #   - 画像で緑や青のところが "#" になっている（画像を開いて、どのマスか確かめる）
     #   - 小さな木があるマスは、"." のまま（木はマスの半分より小さい）
     # 返ってきた文字列を行に分けるには、.splitlines() が使える（week07 の Q1）
-    pytest.fail("Q5-b のテストを書いて、この行を消す")
+    map_text = photo_to_map_text(SAMPLE, cell=50, start=(0, 0), goal=(7, 7))
+    lines = map_text.splitlines()
+    assert len(lines) == 8          # 行の数
+    assert len(lines[0]) == 8       # 1行の文字数
+    assert lines[0][0] == "S"        # 左上
+    assert lines[7][7] == "G"   # 右下
