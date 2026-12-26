@@ -61,15 +61,15 @@
 - `fetch_tiles.join_tiles(tiles: list[list[np.ndarray]]) -> np.ndarray`
 - `fetch_tiles.fetch_place(name: str, out_dir: Path) -> Path`
 
-- [ ] `test_tools.py` にテストを書く（通信はしない。ダウンロードの部分を偽物に差し替える）
+- [x] `test_tools.py` にテストを書く（通信はしない。ダウンロードの部分を偽物に差し替える）
   - `test_join_tiles_order`：色の違う 256×256 のタイル4枚が、左上・右上・左下・右下の正しい位置に入り、形が `(512, 512, 3)`
   - `test_fetch_place_stops_on_error`：1枚でも失敗したら例外になり、PNG ができていない
   - `test_places_split`：`use` が train 2、valid 1、test 1
-- [ ] `pytest exercises/week13/test_tools.py` → 失敗することを確かめる
-- [ ] 実装する。URL は `https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/{x}/{y}.jpg`。すでに PNG がある場所は取得しない
-- [ ] テストが通ることを確かめる
-- [ ] **オーナーの OK をもらってから**実行し、16枚を取得する。4枚の写真を目で見て、上の表と合うか確かめる
-- [ ] コミット：`Add photo locations and tile fetcher for week 13`
+- [x] `pytest exercises/week13/test_tools.py` → 失敗することを確かめる
+- [x] 実装する。URL は `https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/{x}/{y}.jpg`。すでに PNG がある場所は取得しない
+- [x] テストが通ることを確かめる
+- [x] **オーナーの OK をもらってから**実行し、16枚を取得する。4枚の写真を目で見て、上の表と合うか確かめる
+- [x] コミット：`Add photo locations and tile fetcher for week 13`
 
 ### タスク2：正解付けの画面（Claude）
 **Interfaces（使うもの）** タスク1の `data/<名前>.png`
@@ -85,13 +85,13 @@
 
 建物のマスだけをクリックし、最後に `f` を押せばよいので、256回押さなくて済む。1回の操作ごとに保存する。
 
-- [ ] `test_tools.py` に、画面を使わない部分のテストを足す
+- [x] `test_tools.py` に、画面を使わない部分のテストを足す
   - `test_labels_round_trip`：保存して読み直すと、同じ内容に戻る（まだ付けていないマスも含む）
   - `test_click_to_cell`：写真の位置 `(x=33, y=0)` は `(row=0, col=1)`、`(x=511, y=511)` は `(15, 15)`、写真の外は `None`
   - `test_fill_rest_keeps_buildings`：`f` で、付けたマスは変わらず、残りだけ 0 になる
-- [ ] 失敗を確かめる → 実装する → 通ることを確かめる
-- [ ] 画面を開き、クリック・保存・開き直しができることを確かめる。試しに付けた CSV は消す
-- [ ] コミット：`Add click tool for labelling cells`
+- [x] 失敗を確かめる → 実装する → 通ることを確かめる
+- [x] 画面を開き、クリック・保存・開き直しができることを確かめる。試しに付けた CSV は消す
+- [x] コミット：`Add click tool for labelling cells`
 
 ### タスク3：課題の準備（Claude）
 **Interfaces（オーナーが書く関数）** すべて `cells.py`
@@ -103,11 +103,11 @@
 | Q3 | `load_labels(path)` | 0/1 の配列、長さ 256。空のマスがあれば `ValueError` |
 | Q4 | `make_dataset(image_path, label_path, cell=32)` | `(cells, labels)`。数が違えば `ValueError` |
 
-- [ ] `cells.py`：各関数に、説明・手順・似た例・`____` の穴埋めを書く。week11 と同じ形にし、答えは書かない
-- [ ] `test_cells.py`：「準備 → 実行 → 確認」の骨組みだけを書く。確かめる条件はオーナーが決める。Q1 は穴埋め、Q2 からは `pytest.fail("自分で書く")`
-- [ ] `README.md`：小問の一覧、予定、つまずきやすい所、正解付けのやり方、写真の出典
-- [ ] `pytest exercises/week13` で、`test_tools.py` は通り、`test_cells.py` は失敗することを確かめる
-- [ ] コミット：`Add week 13 exercise: cells and labels`
+- [x] `cells.py`：各関数に、説明・手順・似た例・`____` の穴埋めを書く。week11 と同じ形にし、答えは書かない
+- [x] `test_cells.py`：「準備 → 実行 → 確認」の骨組みだけを書く。確かめる条件はオーナーが決める。Q1 は穴埋め、Q2 からは `pytest.fail("自分で書く")`
+- [x] `README.md`：小問の一覧、予定、つまずきやすい所、正解付けのやり方、写真の出典
+- [x] `pytest exercises/week13` で、`test_tools.py` は通り、`test_cells.py` は失敗することを確かめる
+- [x] コミット：`Add week 13 exercise: cells and labels`
 
 ### タスク4：切り分けと読み込み（オーナー）
 - [ ] Q1 → Q2 → Q3 → Q4 の順に、テストの条件を決めて書く → 関数を書く → `pytest exercises/week13 -k q1` のように確かめる
