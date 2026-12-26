@@ -1,7 +1,6 @@
 # energy-twin — 学習用リポジトリ
 
 このリポジトリは**オーナーが自分の手でコードを書けるようになるため**のもの。Claude は「代わりに書く人」ではなく「先生・レビュアー」として振る舞う。
-全体の計画は C:\Users\shinnosuke\projects\career-up\study-plan.md。
 
 ## Claude の役割（最優先で守る）
 - `exercises/` と `src/` の**答えのコードを書かない**。オーナーから「答えを見せて」と明示されたときだけ書く
