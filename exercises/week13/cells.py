@@ -54,12 +54,12 @@ def split_cells(img, cell=32):
         np.array(groups)          # [[5, 1, 4], [2, 8, 6]]  形は (2, 3)
     """
     height, width = img.shape[0], img.shape[1]
-    if ____ or ____:
+    if height % cell != 0 or width % cell != 0:
         raise ValueError(f"cannot split {height}x{width} into {cell}x{cell} cells")
     cells = []
     for i in range(height // cell):
         for j in range(width // cell):
-            cells.append(____)
+            cells.append(img[i * cell:(i + 1) * cell, j * cell:(j + 1) * cell])
     return np.array(cells)
 
 
@@ -78,8 +78,8 @@ def cell_position(index, cols):
         hours = minutes // 60     # 2   60分のまとまりが、いくつ入るか
         rest = minutes % 60       # 15  入りきらずに残った分
     """
-    row = ____
-    col = ____
+    row = index // cols
+    col = index % cols
     return row, col
 
 

@@ -30,20 +30,30 @@ def test_q1_split_cells():
     # 実行
     cells = split_cells(img, cell=2)
     # 確認: 手で数えた答えを書く
-    assert cells.shape == ____           # (マスの数, 2, 2, 3)
-    assert (cells[____] == 100).all()    # 明るくしたマスは、何番目？
-    assert (cells[____] == 200).all()
+    assert cells.shape == (6, 2, 2, 3)          # (マスの数, 2, 2, 3)
+    assert (cells[1] == 100).all()    # 明るくしたマスは、何番目？
+    assert (cells[3] == 200).all()
 
 
 def test_q1_split_cells_bad_input():
-    # どんな写真が来たら困る？ そのとき、どうなってほしい？
-    pytest.fail("自分で書く")
+    tall = np.zeros((5, 6, 3), dtype=np.uint8)   # 縦だけ切れない
+    with pytest.raises(ValueError):
+        split_cells(tall, cell=2)
+
+    wide = np.zeros((4, 7, 3), dtype=np.uint8)   # 横だけ切れない
+    with pytest.raises(ValueError):
+        split_cells(wide, cell=2)
 
 
 # ---------------------------------------------------------------- Q2（自分で書く）
 def test_q2_cell_position():
     # 確かめる番号は自分で選ぶ。行が変わる境目の前と後を入れると、間違いを見つけやすい
-    pytest.fail("自分で書く")
+    assert cell_position(6, cols=4) == (1, 2)
+    assert cell_position(0, cols=4) == (0, 0)
+    assert cell_position(3, cols=4) == (0, 3)
+    assert cell_position(4, cols=4) == (1, 0)
+    assert cell_position(11, cols=4) == (2, 3)
+    # 残りの4つを、同じ形で書く
 
 
 # ---------------------------------------------------------------- Q3（自分で書く）
