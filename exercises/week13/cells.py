@@ -101,10 +101,10 @@ def load_labels(path):
             raise ValueError("some scores are missing")
         scores = df["score"].to_numpy(dtype=int)
     """
-    df = ____
-    if ____:
+    df = pd.read_csv(path)
+    if df["label"].isna().any():
         raise ValueError(f"some cells are not labelled yet: {path}")
-    return ____
+    return df["label"].to_numpy(dtype=int)
 
 
 # ---------------------------------------------------------------- Q4 dataset
@@ -123,4 +123,9 @@ def make_dataset(image_path, label_path, cell=32):
                 raise ValueError(f"{len(names)} names but {len(scores)} scores")
             return names, scores
     """
-    raise NotImplementedError("Q4: 自分で書く")
+    img = load_rgb(image_path)          # 1. ファイルを読む
+    cells = split_cells(img, cell)         # 2. 1の結果を渡して、小節に分ける
+    labels = load_labels(label_path)        # 3. 正解を読む
+    if len(cells) != len(labels):            # 4. 数が違えば止める
+        raise ValueError(f"{len(cells)} cells but {len(labels)} labels")
+    return cells, labels                     # 5. 2つを返す

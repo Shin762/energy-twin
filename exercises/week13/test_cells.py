@@ -61,21 +61,44 @@ def test_q2_cell_position():
 #     path = tmp_path / "scores.csv"
 #     path.write_text("name,score\nA,80\nB,65\n", encoding="utf-8")
 def test_q3_load_labels(tmp_path):
-    pytest.fail("自分で書く")
+    path = tmp_path / "labels.csv"
+    path.write_text("row,col,label,unsure\n0,0,1,0\n0,1,0,1\n1,0,0,0\n1,1,1,0\n", encoding="utf-8")   # A の残り3行
+    labels = load_labels(path)
+    assert labels.tolist() == [1, 0, 0, 1]
 
 
 def test_q3_load_labels_bad_input(tmp_path):
-    # どんな CSV が来たら困る？
-    pytest.fail("自分で書く")
+    path = tmp_path / "labels.csv"
+    path.write_text("row,col,label,unsure\n0,0,1,0\n0,1,,1\n", encoding="utf-8")   # B
+    with pytest.raises(ValueError):
+        load_labels(path)
 
 
 # ---------------------------------------------------------------- Q4（自分で書く）
 # 小さな写真のファイルの作り方の例（week11 の Q1 のテストと同じ）:
 #     cv2.imwrite(str(tmp_path / "tiny.png"), img)
 def test_q4_make_dataset(tmp_path):
-    pytest.fail("自分で書く")
+    # 準備: 縦2×横4の写真と、正解の CSV を作る
+    img = np.zeros((2, 4, 3), dtype=np.uint8)
+    img[0:2, 0:2] = 100     # 左のマス
+    img[0:2, 2:4] = 200    # 右のマス
+    image_path = tmp_path / "tiny.png"
+    cv2.imwrite(str(image_path), img)      # 写真をファイルに保存する
+    label_path = tmp_path / "labels.csv"
+    label_path.write_text("row,col,label,unsure\n0,0,1,0\n0,1,0,0\n", encoding="utf-8")
+    # 実行
+    cells, labels = make_dataset(image_path, label_path, cell=2)
+    # 確認
+    assert cells.shape == (2, 2, 2, 3)
+    assert (cells[0] == 100).all()        # 0番のマスの明るさ
+    assert labels.tolist() == [1, 0]         # 0番と1番の正解
 
 
 def test_q4_make_dataset_bad_input(tmp_path):
-    # 2つのファイルを組にするとき、何がずれていたら困る？
-    pytest.fail("自分で書く")
+    img = np.zeros((2, 4, 3), dtype=np.uint8)     # 2マス分の写真
+    image_path = tmp_path / "tiny.png"
+    cv2.imwrite(str(image_path), img)
+    label_path = tmp_path / "labels.csv"
+    label_path.write_text("row,col,label,unsure\n0,0,1,0\n0,1,0,0\n1,0,0,0\n", encoding="utf-8")    # 正解を3行。空は作らない
+    with pytest.raises(ValueError, match="2 cells but 3 labels"):
+        make_dataset(image_path, label_path, cell=2)
