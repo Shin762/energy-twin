@@ -1,8 +1,8 @@
 # energy-twin
 
-A small digital twin of an on-site energy system (cogeneration + battery + demand), built step by step while learning Python, optimization, cloud data pipelines and reinforcement learning.
+A small digital twin of a robot that patrols a town while managing its battery, built step by step while learning Python, image recognition, simulation and reinforcement learning. The town map comes from real aerial photos; the "real" robot is a separate simulated one.
 
-コジェネ・蓄電池・電力需要からなる小さなエネルギーシステムのデジタルツインを、Python・数理最適化・クラウド・強化学習を学びながら自作していくリポジトリです。
+電池の残量を管理しながら街を巡回するロボットのデジタルツインを、Python・画像認識・シミュレーション・強化学習を学びながら自作していくリポジトリです。街の地図は航空写真から作ります。「実機」は、ツインとは別に作る仮想のロボットです。
 
 > All data in this repository is synthetic or from public sources. No proprietary data is used.
 > このリポジトリのデータはすべてダミーまたは公開情報です。
@@ -11,18 +11,20 @@ A small digital twin of an on-site energy system (cogeneration + battery + deman
 
 | Phase | Period | Goal |
 |---|---|---|
-| 1 | 2026-12 → 2027-02 | Python basics → simulator of cogeneration + battery + demand → rule-based control vs. MILP (PuLP) |
-| 2 | 2027-03 → 2027-05 | Stream simulator output to Azure as virtual IoT devices; reproduce the setup with IaC |
-| 3 | 2027-06 → 2027-11 | Wrap the twin as a Gymnasium env, train an RL agent, add rule-based safety layer, compare with MILP |
-| 4 | 2027-12 → | Physics simulators / physical AI |
+| 0 (done) | 2026-12 | Python basics → a trained agent reaches its goal on a grid map made from an aerial photo |
+| 1 | 2027-01 | Detect buildings in aerial photos (PyTorch), compared with a brightness rule |
+| 1 | 2027-02 → 2027-03 | Turn the detected buildings into a town map and drive a battery-powered robot in it; measure how detection errors change collisions and unreachable goals |
+| 2 | 2027-04 → 2027-05 | Calibrate the twin against a virtual "real" robot: estimate wheel slip and the actual battery capacity from noisy driving logs |
+| Demo | 2027-06 | Run one trained model in the cloud as a public demo |
+| 3 | 2027-06 → 2027-11 | End-to-end driving from sensor values with a safety layer; compare hand-written rules, an agent trained on the uncalibrated twin, and one trained on the calibrated twin |
+| Later | TBD | Explore physics simulators and physical AI |
 
 ## Layout
 
 ```
-exercises/   # Phase 1 practice problems (week by week)
-src/         # the simulator itself (from week 7)
-tests/       # pytest
+exercises/   # weekly exercises; tests live next to the code
 log/         # weekly learning log
+docs/        # design notes and plans
 ```
 
 ## Setup
